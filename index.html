@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Интерактивная карточка профиля</title>
+    <meta name="description" content="Интерактивная карточка профиля с темами, фотографиями и счётчиком лайков.">
+    <meta name="keywords" content="профиль, интерактивная карточка, HTML, CSS, JavaScript">
+    <meta name="theme-color" content="#f1f3f5">
+    <meta property="og:title" content="Интерактивная карточка профиля">
+    <meta property="og:description" content="Интерактивная карточка профиля с темами, фотографиями и счётчиком лайков.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="script.js"></script>
+</head>
+<body>
+    <main class="profile-card">
+        <img id="photo" class="profile-photo" src="images/profile.webp" alt="Фото профиля" width="96" height="96">
+        <h1 id="username">Никита Романов</h1>
+        <p id="bio">Изучаю HTML, CSS и JavaScript.</p>
+
+        <label for="nameInput">Имя</label>
+        <input id="nameInput" type="text" value="Никита Романов" maxlength="40" autocomplete="name">
+        <p id="nameMessage" class="message" aria-live="polite"></p>
+
+        <div class="buttons">
+            <button id="changeNameBtn" data-hint="Сохранить введённое имя">Изменить имя</button>
+            <button id="likeBtn" data-hint="Добавить один лайк">Поставить лайк</button>
+            <button id="resetBtn" data-hint="Вернуть имя и лайки к начальным значениям">Сбросить имя и лайки</button>
+            <button id="themeBtn" aria-pressed="false" data-hint="Переключить светлую и тёмную тему">Сменить тему</button>
+            <button id="bioBtn" aria-expanded="true" data-hint="Скрыть или показать биографию">Скрыть биографию</button>
+            <button id="hobbiesBtn" aria-expanded="false" data-hint="Показать или скрыть список хобби">Показать хобби</button>
+            <button id="photoBtn" data-hint="Поменять фотографию профиля">Сменить фото</button>
+        </div>
+
+        <p>Лайки: <span id="likes">0</span></p>
+        <ul id="hobbies" class="hidden">
+            <li>Вёрстка сайтов</li>
+            <li>Изучение новых технологий</li>
+        </ul>
+        <p id="hint" class="hint" aria-live="polite"></p>
+    </main>
+</body>
+</html>
